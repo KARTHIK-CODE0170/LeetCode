@@ -1,14 +1,15 @@
 class Solution:
-    def god(self,level,n,ans,par,sum):
+    def generate(self,n,level,sum,ans,par):
         if level == 2 * n and sum == 0:
             ans.append(par)
             return
         if par.count('(') < n:
-            self.god(level + 1,n,ans,par + '(',sum + 1)
+            self.generate(n,level + 1,sum + 1,ans,par + '(')
         if sum > 0:
-            self.god(level + 1,n,ans,par + ')',sum - 1)
+            self.generate(n,level + 1,sum - 1,ans,par + ')')
+
+
     def generateParenthesis(self, n: int) -> list[str]:
-        ans = []
-        par = ""
-        self.god(0,n,ans,"",0)
+        ans,par = [],""
+        self.generate(n,0,0,ans,par)
         return ans
