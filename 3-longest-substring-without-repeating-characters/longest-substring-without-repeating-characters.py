@@ -4,7 +4,7 @@ class Solution:
         freq = dict()
         maxi = 0
         while r < len(s):
-            char = s[r]
+            # char = s[r]
             freq[s[r]] = freq.get(s[r],0) + 1
             while len(freq) < (r - l + 1):
                 freq[s[l]] -= 1
