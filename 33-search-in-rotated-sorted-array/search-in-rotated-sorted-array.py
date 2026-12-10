@@ -1,20 +1,19 @@
 class Solution:
-    def search(self, nums: List[int], target: int) -> int:
-        n = len(nums)
-        left, right = 0 , n - 1
-        while left <= right:
-            mid = (right + left)//2
-            if nums[mid] == target:
-                return mid
-            if nums[left] <= nums[mid]:
-                if nums[left] <= target < nums[mid]:
-                    right = mid -1
-                else:
-                    left = mid + 1
+    def god(self,arr,low,high,key):
+        if low > high:
+            return -1
+        mid = low + (high - low)//2
+        if arr[mid] == key:
+            return mid
+        if arr[low] <= arr[mid]: #this side is sorted
+            if arr[low] <= key < arr[mid]:
+                return self.god(arr,low,mid-1,key)
             else:
-                if nums[mid] < target  <= nums[right]:
-                    left = mid + 1
-                else:
-                    right = mid - 1
-
-        return -1
+                return self.god(arr,mid + 1,high,key)
+        else:
+            if arr[mid] < key <= arr[high]:
+                return self.god(arr,mid + 1,high,key)
+            else:
+                return self.god(arr,low,mid-1,key)
+    def search(self, nums: list[int], target: int) -> int:
+        return self.god(nums,0,len(nums)-1,target)
