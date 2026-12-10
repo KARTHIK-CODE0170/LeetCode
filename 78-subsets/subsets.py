@@ -1,16 +1,16 @@
 class Solution:
-    def god(self,nums,res,arr,idx):
+    def god(self,idx,nums,ans,temp):
         if idx == len(nums):
-            res.append(arr.copy())
+            ans.append(temp[:])
             return
-        
-        arr.append(nums[idx])
-        self.god(nums,res,arr,idx+1)
-        arr.pop()
-        self.god(nums,res,arr,idx +1)
+        #pick
+        temp.append(nums[idx])
+        self.god(idx + 1,nums,ans,temp)
+        #non pick
+        temp.pop()
+        self.god(idx + 1,nums,ans,temp)
 
     def subsets(self, nums: list[int]) -> list[list[int]]:
-        res = []
-        self.god(nums,res,[],0)
-        return res
-        
+        ans = []
+        self.god(0,nums,ans,[])
+        return ans
