@@ -8,10 +8,10 @@ class Solution:
         h1,h2 = list1, list2
         x = ListNode()
         temp = x
-        # if not h1:
-        #     return h2
-        # if not h2:
-        #     return h1
+        if not h1:
+            return h2
+        if not h2:
+            return h1
         while h1 and h2:
             ans = ListNode()
             if h1.val <= h2.val:
